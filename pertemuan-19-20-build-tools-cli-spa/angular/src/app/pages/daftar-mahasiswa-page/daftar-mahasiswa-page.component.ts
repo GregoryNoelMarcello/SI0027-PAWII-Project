@@ -1,11 +1,10 @@
 // Mini Project - Pertemuan 19-20: menambahkan environment variable (apiBaseUrl)
-// TODO 1: lengkapi bagian environment variable di bawah ini.
 
 import { Component } from '@angular/core';
 import { SearchBarComponent } from '../../components/search-bar/search-bar.component';
 import { MahasiswaListComponent } from '../../components/mahasiswa-list/mahasiswa-list.component';
 import { Mahasiswa } from '../../mahasiswa.model';
-// TODO: tambahkan import { environment } from '../../../environments/environment';
+import { environment } from '../../../environments/environment';
 
 const DATA_MAHASISWA: Mahasiswa[] = [
   { id: 1, nama: 'Andi', nim: '2024001' },
@@ -21,7 +20,7 @@ const DATA_MAHASISWA: Mahasiswa[] = [
 })
 export class DaftarMahasiswaPageComponent {
   keyword = '';
-  // TODO: deklarasikan apiBaseUrl = environment.apiBaseUrl;
+  apiBaseUrl = environment.apiBaseUrl;
 
   get mahasiswaTersaring(): Mahasiswa[] {
     return DATA_MAHASISWA.filter((m) =>
