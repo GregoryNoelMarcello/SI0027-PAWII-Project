@@ -1,8 +1,6 @@
 // Mini Project - Pertemuan 19-20: menambahkan environment variable (VITE_API_BASE_URL)
 // Component tree (sudah lengkap dari Pertemuan 17-18): App (state) -> PageHeader, SearchBar, MahasiswaList -> MahasiswaCard
 // Routing ("/" & "/tentang") sudah lengkap - fokuskan TODO pada bagian environment variable di bawah.
-// TODO 1: lengkapi bagian environment variable di bawah ini.
-
 import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
@@ -11,7 +9,6 @@ import SearchBar from "./components/SearchBar";
 import MahasiswaList from "./components/MahasiswaList";
 import Tentang from "./components/Tentang";
 
-// TODO: baca environment variable VITE_API_BASE_URL lewat import.meta.env.VITE_API_BASE_URL
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 const DEVELOPER_NAME = import.meta.env.DEVELOPER_NAME;
 const DEVELOPER_EMAIL = import.meta.env.DEVELOPER_EMAIL;
@@ -32,8 +29,9 @@ function DaftarMahasiswaPage() {
     <>
       <SearchBar keyword={keyword} onSearch={setKeyword} />
       <MahasiswaList mahasiswa={mahasiswaTersaring} />
-      {/* TODO: tampilkan <footer className="env-footer">Terhubung ke: {API_BASE_URL}</footer> */}
-      <footer className="env-footer">Terhubung ke: {API_BASE_URL} - Dev : {DEVELOPER_NAME} ({DEVELOPER_EMAIL})</footer>
+      <footer className="env-footer">
+        Terhubung ke: {API_BASE_URL} - Dev : {DEVELOPER_NAME} ({DEVELOPER_EMAIL})
+      </footer>
     </>
   );
 }
