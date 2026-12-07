@@ -158,3 +158,71 @@
   color: #999;
   text-align: center;
 }
+
+.card-actions,
+.inline-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.card-actions button,
+.inline-form button,
+.prodi-form button,
+.prodi-actions button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #7a0c2e;
+  color: #fff;
+  cursor: pointer;
+}
+
+.card-actions .danger-button,
+.prodi-actions .danger-button {
+  background: #b42318;
+}
+
+.inline-form input,
+.prodi-form input,
+.prodi-form select {
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #d0d0d5;
+  border-radius: 6px;
+}
+
+.inline-form .secondary-button,
+.prodi-actions .secondary-button {
+  background: #777;
+}
+
+.prodi-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid #e2e2e6;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.prodi-form input,
+.prodi-form select {
+  flex: 1;
+  min-width: 140px;
+}
+
+.prodi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prodi-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}

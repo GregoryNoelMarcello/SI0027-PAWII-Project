@@ -7,7 +7,28 @@ exports.getAll = async (req, res) => {
   res.json(data);
 };
 
+exports.getById = async (req, res) => {
+  const data = await Prodi.findById(req.params.id);
+  if (!data) throw { status: 404, message: "Tidak ditemukan" };
+  res.json(data);
+};
+
 exports.create = async (req, res) => {
   const prodi = await Prodi.create(req.body);
   res.status(201).json(prodi);
+};
+
+exports.update = async (req, res) => {
+  const data = await Prodi.findByIdAndUpdate(req.params.id, req.body, {
+    new: true,
+    runValidators: true,
+  });
+  if (!data) throw { status: 404, message: "Tidak ditemukan" };
+  res.json(data);
+};
+
+exports.remove = async (req, res) => {
+  const data = await Prodi.findByIdAndDelete(req.params.id);
+  if (!data) throw { status: 404, message: "Tidak ditemukan" };
+  res.status(204).send();
 };
