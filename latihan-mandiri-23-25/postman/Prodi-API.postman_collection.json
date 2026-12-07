@@ -1,0 +1,707 @@
+{
+  "info": {
+    "_postman_id": "b7ad2a5a-3459-4c12-8d0f-232724004523",
+    "name": "Latihan Mandiri 23-25 - API Program Studi",
+    "description": "Skenario autentikasi, akses publik, validasi, CRUD, dan 404 untuk endpoint Prodi. Jalankan setup Register sekali dan Login sebelum skenario yang membutuhkan token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "username",
+      "value": "testprodi"
+    },
+    {
+      "key": "password",
+      "value": "GantiPassword123!"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "prodiId",
+      "value": ""
+    },
+    {
+      "key": "missingProdiId",
+      "value": "000000000000000000000000"
+    },
+    {
+      "key": "testProdiName",
+      "value": "Program Studi Uji"
+    }
+  ],
+  "item": [
+    {
+      "name": "Setup - Register User (jalankan sekali)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "register"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Setup - Login (menyimpan token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login berhasil', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.token).to.be.a('string');",
+              "  pm.collectionVariables.set('token', data.token);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /prodi - daftar publik",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Daftar Prodi dapat diakses publik', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json()).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/prodi",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /prodi - 401 tanpa token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Create tanpa token ditolak', function () {",
+              "  pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Prodi Tanpa Token\",\n  \"jenjang\": \"S1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prodi",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /prodi - 400 nama wajib diisi",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jenjang\": \"S1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prodi",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Nama wajib diisi', function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "POST /prodi - 400 jenjang tidak valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Prodi Jenjang Tidak Valid\",\n  \"jenjang\": \"D4\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prodi",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Jenjang di luar D3/S1/S2 ditolak', function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "POST /prodi - 201 tambah valid",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('testProdiName', 'Program Studi Uji ' + Date.now());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Prodi berhasil dibuat', function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data).to.have.property('_id');",
+              "  pm.collectionVariables.set('prodiId', data._id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"{{testProdiName}}\",\n  \"jenjang\": \"S1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prodi",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /prodi/:id - detail publik",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Detail Prodi ditemukan', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json()).to.have.property('_id', pm.collectionVariables.get('prodiId'));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/prodi/{{prodiId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi",
+            "{{prodiId}}"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /prodi/:id - 404 tidak ditemukan",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Prodi tidak ditemukan menghasilkan 404', function () {",
+              "  pm.response.to.have.status(404);",
+              "  pm.expect(pm.response.json().message).to.eql('Program studi tidak ditemukan');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/prodi/{{missingProdiId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi",
+            "{{missingProdiId}}"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT /prodi/:id - 401 tanpa token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Update tanpa token ditolak', function () {",
+              "  pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Update Tanpa Token\",\n  \"jenjang\": \"S1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prodi/{{prodiId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi",
+            "{{prodiId}}"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT /prodi/:id - 200 update valid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Prodi berhasil diperbarui', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().jenjang).to.eql('D3');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"{{testProdiName}} Diperbarui\",\n  \"jenjang\": \"D3\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prodi/{{prodiId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi",
+            "{{prodiId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT /prodi/:id - 400 jenjang tidak valid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Validasi enum tetap berjalan saat update', function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"{{testProdiName}}\",\n  \"jenjang\": \"D4\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prodi/{{prodiId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi",
+            "{{prodiId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT /prodi/:id - 404 tidak ditemukan",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Update Prodi tidak ditemukan menghasilkan 404', function () {",
+              "  pm.response.to.have.status(404);",
+              "  pm.expect(pm.response.json().message).to.eql('Program studi tidak ditemukan');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Prodi Tidak Ditemukan\",\n  \"jenjang\": \"S1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prodi/{{missingProdiId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi",
+            "{{missingProdiId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE /prodi/:id - 401 tanpa token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Delete tanpa token ditolak', function () {",
+              "  pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/prodi/{{prodiId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi",
+            "{{prodiId}}"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE /prodi/:id - 204 hapus",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Prodi berhasil dihapus', function () {",
+              "  pm.response.to.have.status(204);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/prodi/{{prodiId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi",
+            "{{prodiId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE /prodi/:id - 404 tidak ditemukan",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Delete Prodi tidak ditemukan menghasilkan 404', function () {",
+              "  pm.response.to.have.status(404);",
+              "  pm.expect(pm.response.json().message).to.eql('Program studi tidak ditemukan');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/prodi/{{missingProdiId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prodi",
+            "{{missingProdiId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
